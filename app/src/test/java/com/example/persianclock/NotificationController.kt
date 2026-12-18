@@ -18,6 +18,8 @@ import java.time.ZonedDateTime
 object NotificationController {
     const val CHANNEL_ID = "persian_date"
     const val NOTIF_ID = 1001
+    const val ACTION_RESTART = "com.example.persianclock.RESTART_SERVICE"
+    const val ACTION_REPOST = "com.example.persianclock.REPOST"
 
     fun openAppIntent(ctx: Context): PendingIntent = PendingIntent.getActivity(
         ctx, 1, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
@@ -66,6 +68,12 @@ object NotificationController {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setContentIntent(openAppIntent(ctx))
+            .setDeleteIntent(
+                PendingIntent.getBroadcast(
+                    ctx, 2, Intent(ctx, ClockReceiver::class.java).setAction(ACTION_REPOST),
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+            )
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
     }
@@ -83,6 +91,32 @@ object NotificationController {
             }
         } else {
             app.stopService(intent)
+        }
+        WidgetUpdater.scheduleNext(app)
+    }
+
+    /** اگر کاربر اعلان را کشید و پاک کرد (اندروید ۱۴+)، دوباره نمایش داده می‌شود. */
+    fun repost(ctx: Context) {
+        if (!SettingsStore(ctx).load().notification || !hasPermission(ctx)) return
+        ensureChannel(ctx)
+        ctx.getSystemService(NotificationManager::class.java).notify(NOTIF_ID, build(ctx))
+    }
+
+    /** وقتی اپ از لیست اخیر بسته شد، چند ثانیه بعد سرویس دوباره بالا می‌آید. */
+    fun scheduleRestart(ctx: Context) {
+        val app = ctx.applicationContext
+        if (!SettingsStore(app).load().notification) return
+        val am = app.getSystemService(android.app.AlarmManager::class.java)
+        val pi = PendingIntent.getBroadcast(
+            app, 3, Intent(app, ClockReceiver::class.java).setAction(ACTION_RESTART),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val at = System.currentTimeMillis() + 2000
+        try {
+            if (WidgetUpdater.canScheduleExact(app)) am.setExactAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, at, pi)
+            else am.setAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, at, pi)
+        } catch (e: SecurityException) {
+            am.setAndAllowWhileIdle(android.app.AlarmManager.RTC_WAKEUP, at, pi)
         }
     }
 }

@@ -92,7 +92,7 @@ object WidgetUpdater {
             Intent(app, ClockReceiver::class.java).setAction(ACTION_TICK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        if (!hasWidgets(app)) {
+        if (!hasWidgets(app) && !SettingsStore(app).load().notification) {
             am.cancel(pi)
             return
         }

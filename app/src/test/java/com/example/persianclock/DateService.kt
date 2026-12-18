@@ -17,6 +17,11 @@ import androidx.core.content.ContextCompat
  * تا وقتی روشن است، رویداد TIME_TICK هم ویجت‌ها را دقیقاً سر هر دقیقه به‌روز می‌کند.
  */
 class DateService : Service() {
+    companion object {
+        @Volatile
+        var running = false
+    }
+
     private var lastKey = ""
 
     private val receiver = object : BroadcastReceiver() {
@@ -32,6 +37,7 @@ class DateService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        running = true
         NotificationController.ensureChannel(this)
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_TIME_TICK)
@@ -55,7 +61,13 @@ class DateService : Service() {
             .notify(NotificationController.NOTIF_ID, NotificationController.build(this))
     }
 
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        NotificationController.scheduleRestart(this)
+        super.onTaskRemoved(rootIntent)
+    }
+
     override fun onDestroy() {
+        running = false
         try {
             unregisterReceiver(receiver)
         } catch (e: Exception) {
