@@ -34,9 +34,4 @@ minSdk 26 (اندروید ۸) — targetSdk 34.
 - [ ] تم تاریک/روشن سیستم (حالت «هماهنگ با سیستم»)
 - [ ] روشن کردن اعلان (اندروید ۱۳+: اجازه) و آیکون Status Bar
 - [ ] ری‌استارت گوشی ← ویجت و اعلان برگردند
-- [ ] تغییر منطقه زمانی و گذر نیمه‌شب
-
-## ساخت APK با GitHub Actions (بدون Android Studio)
-1. یک ریپوی جدید در GitHub بسازید و کل پوشه (شامل `.github/workflows/build.yml`) را روی شاخه `main` push کنید.
-2. تب **Actions** ← workflow به نام «Build APK» (اگر خودکار اجرا نشد: Run workflow).
-3. بعد از حدود ۳–۵ دقیقه، داخل همان اجرا در بخش **Artifacts** فایل `PersianClock-debug-apk` را دانلود و unzip کنید ← `app-debug.apk`.
+- [ ] تغییر منطقه زمانی و گذر نیمه‌شب\
