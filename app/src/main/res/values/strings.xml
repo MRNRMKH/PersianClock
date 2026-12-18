@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ساعت و تاریخ فارسی</string>
+    <string name="widget_small_name">ساعت و تاریخ (کوچک)</string>
+    <string name="widget_medium_name">ساعت و تاریخ (متوسط)</string>
+    <string name="widget_large_name">ساعت و تاریخ (بزرگ)</string>
+    <string name="widget_desc">ساعت زنده و تاریخ شمسی با ارقام فارسی</string>
+</resources>
