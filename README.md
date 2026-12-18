@@ -3,12 +3,6 @@
 اپ بومی اندروید با Kotlin و Jetpack Compose (Material 3).  
 minSdk 26 (اندروید ۸) — targetSdk 34.
 
-## ساخت APK
-1. پروژه را در **Android Studio (Koala یا جدیدتر)** باز کنید و اجازه دهید Gradle Sync انجام شود (نیاز به اینترنت برای اولین بار).
-2. (اختیاری) فایل `Vazirmatn.ttf` را در `app/src/main/assets/fonts/` بگذارید تا فونت وزیرمتن فعال شود.
-3. منوی **Build ‹ Build APK(s)** (حالت debug)  
-   یا از ترمینال: `./gradlew assembleDebug` ← خروجی: `app/build/outputs/apk/debug/app-debug.apk`
-4. نسخه release (`assembleRelease`) با کلید debug امضا شده تا مستقیم نصب شود؛ برای انتشار، کلید خودتان را در `app/build.gradle.kts` بگذارید.
 
 ## ساختار
 | فایل | وظیفه |
